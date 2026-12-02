@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "mmbench": {
+      "joint": {
+        "calibration_json": [
+          "/private/workspace/hycui/mfs/calibration_sharegpt4v/mmbench_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "/private/workspace/hycui/mfs"
+        ]
+      },
+      "separate": {
+        "ar_calibration_json": [
+          "/private/workspace/hycui/mfs/calibration_answers_v1/mmbench.json"
+        ],
+        "verification_json": [
+          "/private/workspace/hycui/mfs/calibration_sharegpt4v/mmbench_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "/private/workspace/hycui/mfs"
+        ]
+      }
+    },
+    "mmmu": {
+      "joint": {
+        "calibration_json": [
+          "/private/workspace/hycui/mfs/calibration_sharegpt4v/mmmu_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "/private/workspace/hycui/mfs"
+        ]
+      },
+      "separate": {
+        "ar_calibration_json": [
+          "/private/workspace/hycui/mfs/calibration_answers_v1/mmmu.json"
+        ],
+        "verification_json": [
+          "/private/workspace/hycui/mfs/calibration_sharegpt4v/mmmu_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "/private/workspace/hycui/mfs"
+        ]
+      }
+    },
+    "okvqa": {
+      "joint": {
+        "calibration_json": [
+          "/private/workspace/hycui/mfs/calibration_sharegpt4v/okvqa_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "/private/workspace/hycui/mfs"
+        ]
+      },
+      "separate": {
+        "ar_calibration_json": [
+          "/private/workspace/hycui/mfs/calibration_answers_v1/okvqa.json"
+        ],
+        "verification_json": [
+          "/private/workspace/hycui/mfs/calibration_sharegpt4v/okvqa_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "/private/workspace/hycui/mfs"
+        ]
+      }
+    }
+  },
+  "calibration_answer_protocol": "reference_answer_forward_v1"
+}

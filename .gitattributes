@@ -1,0 +1,2 @@
+# Keep scientific sources byte-identical (some kernels are SHA-pinned).
+* -text

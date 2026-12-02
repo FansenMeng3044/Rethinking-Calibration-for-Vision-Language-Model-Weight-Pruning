@@ -1,0 +1,58 @@
+# OK-VQA val overall accuracy（与 evaluate_blip + split/merged 剪枝 ckpt 配套）
+# 请把下面路径改成你本机 OKVQA 标注与 COCO val 图目录，或 export OKVQA_ROOT 后用 sed 生成副本。
+# 图片根目录须含标注里的相对路径（常见为 val2014/…jpg）。
+# 本机 val2014 与 annotations 并列在 okvqa/ 下时，storage 填 okvqa 根目录，不要填 okvqa/images（后者为空会 FileNotFound）。
+model:
+  arch: blip2_t5
+  model_type: pretrain_flant5xl
+  use_grad_checkpoint: False
+  apply_lemmatizer: True
+
+datasets:
+  ok_vqa:
+    vis_processor:
+      eval:
+        name: "blip_image_eval"
+        image_size: 224
+    text_processor:
+      eval:
+        name: "blip_question"
+    build_info:
+      annotations:
+        train:
+          url:
+            - https://storage.googleapis.com/sfr-vision-language-research/LAVIS/datasets/okvqa/okvqa_train.json
+          storage:
+            - /data/data2/mfs/datasets/okvqa/annotations/okvqa_train.json
+        test:
+          url:
+            - https://storage.googleapis.com/sfr-vision-language-research/LAVIS/datasets/okvqa/okvqa_val_eval.json
+            - https://storage.googleapis.com/sfr-vision-language-research/LAVIS/datasets/okvqa/okvqa_answer_list_train.json
+            - https://storage.googleapis.com/sfr-vision-language-research/LAVIS/datasets/okvqa/OpenEnded_mscoco_val2014_questions.json
+            - https://storage.googleapis.com/sfr-vision-language-research/LAVIS/datasets/okvqa/mscoco_val2014_annotations.json
+          storage:
+            - /data/data2/mfs/datasets/okvqa/annotations/vqa_val_eval.json
+            - /data/data2/mfs/datasets/okvqa/annotations/answer_list.json
+            - /data/data2/mfs/datasets/okvqa/annotations/OpenEnded_mscoco_val2014_questions.json
+            - /data/data2/mfs/datasets/okvqa/annotations/mscoco_val2014_annotations.json
+      images:
+        storage: /data/data2/mfs/datasets/okvqa
+
+run:
+  task: vqa
+  batch_size_train: 2
+  batch_size_eval: 2
+  num_workers: 4
+  max_len: 10
+  min_len: 1
+  num_beams: 5
+  inference_method: "generate"
+  prompt: "Question: {} Short answer:"
+  seed: 42
+  output_dir: "output/BLIP2/OKVQA"
+  evaluate: True
+  test_splits: ["test"]
+  device: "cuda"
+  world_size: 1
+  dist_url: "env://"
+  distributed: True
